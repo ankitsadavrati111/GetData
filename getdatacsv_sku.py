@@ -4,13 +4,13 @@ import logging
 import time
 
 # Configure logging
-logging.basicConfig(filename="csv_upload.log", level=logging.INFO,
+logging.basicConfig(filename="csv_upload_1.log", level=logging.INFO,
                     format="%(asctime)s - %(levelname)s - %(message)s")
 
 # API details
-API_URL = "https://www.mobilesentrix.com/MS/updateUsWarehouse.php"
-BATCH_SIZE = 1  # Number of IDs per request
-CSV_FILE = "Id4.csv" # Change to your CSV file path
+API_URL = "https://mobilesentrix.com/MS/order_pdf.php"
+BATCH_SIZE = 100  # Number of IDs per request
+CSV_FILE = "US eu_customer Order.csv" # Change to your CSV file path
 
 def read_csv_ids(csv_file):
     """Read entity IDs from a CSV file and remove BOM if present."""
@@ -40,7 +40,7 @@ def send_to_api(entity_ids):
                 logging.error(f"Batch {i // BATCH_SIZE + 1} failed: {response.text}")
         except Exception as e:
             logging.error(f"Error sending batch {i // BATCH_SIZE + 1}: {e}")
-        time.sleep(10)  # Optional delay to avoid rate limits
+        time.sleep(2)  # Optional delay to avoid rate limits
 
 def main():
     entity_ids = read_csv_ids(CSV_FILE)

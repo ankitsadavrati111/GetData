@@ -13,7 +13,7 @@ API_URL = "https://www.mobilesentrix.com/MS/updateUsWarehouse.php"
 BATCH_SIZE = 10  # Try small batch size to avoid timeout
 CSV_FILE = "Ids.csv"  # Path to your CSV file
 MAX_RETRIES = 3  # Maximum retry attempts
-DELAY_RANGE = (5, 10)  # Delay range between batches
+DELAY_RANGE = (3, 5)  # Delay range between batches
 
 def read_csv_ids(csv_file):
     """Read entity IDs from a CSV file and remove BOM if present."""
